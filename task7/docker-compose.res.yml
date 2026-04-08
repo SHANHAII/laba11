@@ -1,0 +1,25 @@
+services:
+  python-app:
+    build: ./python_app
+    container_name: task7-python-app-1
+
+    volumes:
+      - shared-storage:/app/shared  # Подключаем общую папку
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  go-app:
+    build: ./go_app
+    container_name: task7-go-app-1
+
+    volumes:
+      - shared-storage:/app/shared  # Подключаем ту же папку
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+volumes:
+  shared-storage: 
