@@ -1,25 +1,27 @@
 services:
   python-app:
-    build: ./python_app
-    container_name: task7-python-app-1
-
-    volumes:
-      - shared-storage:/app/shared  # Подключаем общую папку
+    build: ./py_app 
+    ports:
+      - "8083:8083"
     deploy:
       resources:
         limits:
+          cpus: '0.5'    
           memory: 256M
+    volumes:
+      - shared-storage:/app/shared
 
   go-app:
     build: ./go_app
-    container_name: task7-go-app-1
-
-    volumes:
-      - shared-storage:/app/shared  # Подключаем ту же папку
+    ports:
+      - "8080:8080"
     deploy:
       resources:
         limits:
+          cpus: '0.5'   
           memory: 128M
+    volumes:
+      - shared-storage:/app/shared
 
 volumes:
-  shared-storage: 
+  shared-storage:
