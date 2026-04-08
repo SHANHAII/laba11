@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  python-service:
+    build: ./py_app
+    volumes:
+      - shared-data:/app/data 
+
+  go-service:
+    build: ./go_app
+    volumes:
+      - shared-data:/app/data 
+
+volumes:
+  shared-data:                
